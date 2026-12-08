@@ -22,10 +22,18 @@ if(window.gsap && !reduce){
   gsap.from('.fade',{y:24,opacity:0,duration:.7,delay:.6,stagger:.15});
   gsap.from('.deco',{scale:0,duration:.6,delay:.4,ease:'back.out(3)',stagger:.08});
   gsap.to('.star',{scale:.75,repeat:-1,yoyo:true,duration:1.3,ease:'sine.inOut',stagger:.4});
-  gsap.from('#pola',{y:-80,rotate:-20,opacity:0,duration:1,delay:.3,ease:'bounce.out'});
+  gsap.from('#me',{yPercent:45,opacity:0,rotate:-10,duration:1.2,delay:.5,ease:'back.out(1.5)'});
+  gsap.to('#me',{rotate:-2,repeat:-1,yoyo:true,duration:2.8,ease:'sine.inOut',delay:1.7});
+  const me=document.getElementById('me');
+  me.addEventListener('mouseenter',()=>gsap.fromTo(me,{y:0},{y:-18,duration:.25,yoyo:true,repeat:1,ease:'power2.out'}));
+  gsap.from('.note',{scale:0,rotate:-20,duration:.6,delay:1.4,ease:'back.out(3)'});
+  gsap.from('#arw',{strokeDashoffset:200,duration:1,delay:1.6});
   gsap.to('#badge',{rotate:360,repeat:-1,duration:18,ease:'none',transformOrigin:'50% 50%'});
   gsap.to('#mascot',{y:-10,rotate:-4,repeat:-1,yoyo:true,duration:2,ease:'sine.inOut'});
-  gsap.to('#pola',{y:-40,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  const st={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+  gsap.to('#me',{y:-60,scrollTrigger:st});
+  gsap.to('#l1',{x:-80,scrollTrigger:st});
+  gsap.to('#l2',{x:80,scrollTrigger:st});
 
   const mq=document.getElementById('mq');
   gsap.to(mq,{xPercent:-50,repeat:-1,duration:30,ease:'none'});

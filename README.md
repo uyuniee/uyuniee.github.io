@@ -40,5 +40,5 @@ python -m http.server 8000
 
 ## To do
 
-- Add real photo and project screenshots in `assets/images/`
+- Add project screenshots in `assets/images/`
 - Add email, LinkedIn and CV links

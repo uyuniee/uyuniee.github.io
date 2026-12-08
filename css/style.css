@@ -1,6 +1,6 @@
 /* VOICE warm, playful, still hireable
    IDEA a 70s scrapbook diary where each section is a page
-   PICTURE green hero panel with script title, polaroid, spinning badge
+   PICTURE green hero panel, giant script name with a big cut-out sticker of Izzah in front
    COLOUR forest green lead, dusty pink support, mustard accent, cream ground
    TYPE Pinyon Script capitals + Young Serif titles, DM Sans body */
 :root{color-scheme:light dark;--bg:light-dark(#F4EBDD,#1E2620);--card:light-dark(#FFFBF2,#27312A);--ink:light-dark(#3B2A22,#F1E7D6);--soft:light-dark(#5A463A,#CFC2AE);--green:#2F4A3A;--pink:#E89AAE;--pinkL:#F2A7BC;--rose:#8E3F55;--mus:#E3B23C;--line:light-dark(#3B2A22,#F1E7D6)}
@@ -23,19 +23,32 @@ a{color:inherit}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-weight:500}
 .links a{text-decoration:none;padding:8px 0}
 .links .btn{background:var(--mus);color:#3B2A22;border:1.5px solid #3B2A22;min-height:44px;padding:0 18px}
-.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;padding-block:20px 56px}
-.panel{position:relative;background:var(--green);border-radius:28px;padding:clamp(40px,6vw,72px) clamp(24px,5vw,56px) 44px;overflow:hidden;display:flex;flex-direction:column;gap:22px}
-.panel h1{font-size:clamp(52px,8vw,92px);padding-top:16px}
-.panel p{margin:0;color:#EFE6D4;font-size:19px;max-width:34em}
-.deco{position:absolute;pointer-events:none}
-.side{position:relative;min-height:540px}
-.pola{position:absolute;left:8%;top:10px;width:min(300px,80%);aspect-ratio:300/370;padding:14px 14px 58px;background:#FFFBF2;box-shadow:0 14px 30px rgba(59,42,34,.22);rotate:4deg}
-.pola .ph{width:100%;height:100%;background:#CFC3AE;display:grid;place-items:center;color:#5A463A;font-size:14px;text-align:center}
-.pola .cap{position:absolute;inset:auto 0 10px;text-align:center;font-size:26px;color:#3B2A22;margin:0}
-.tape{position:absolute;left:0;top:0;width:110px;height:30px;background:rgba(227,178,60,.8);rotate:-14deg}
-.badge{position:absolute;right:0;bottom:30px;width:170px;height:170px}
-.mascot{position:absolute;left:4%;bottom:10px;width:120px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.side{min-height:460px}}
+.hero{padding-block:16px 56px}
+.panel{position:relative;background:var(--green);border-radius:28px;min-height:clamp(640px,82vh,760px);padding:clamp(40px,6vw,64px) clamp(24px,5vw,56px) 48px;overflow:hidden;display:flex;flex-direction:column;gap:18px}
+.deco{position:absolute;pointer-events:none;z-index:2}
+.hello{font-size:34px;color:#EFE6D4;margin:0;rotate:-4deg;transform-origin:left;position:relative;z-index:4}
+.name{font-size:clamp(68px,12.5vw,176px);line-height:.98;position:relative;z-index:1}
+.name .l1,.name .l2{display:block;width:max-content}
+.name .l2{padding-left:.85em}
+.intro{position:relative;z-index:4;max-width:400px;display:flex;flex-direction:column;gap:18px;margin-top:auto}
+.intro p{margin:0;color:#EFE6D4;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.stage{position:absolute;inset:0;z-index:3;pointer-events:none}
+.me{position:absolute;right:clamp(150px,24%,320px);bottom:0;height:min(94%,720px);width:auto;rotate:2deg;transform-origin:50% 100%;filter:drop-shadow(0 14px 20px rgba(20,30,24,.45));pointer-events:auto;cursor:pointer}
+.note{position:absolute;right:5%;top:9%;margin:0;font-size:30px;line-height:1.1;color:#EFE6D4;rotate:6deg;text-align:center}
+.arrow{position:absolute;right:calc(5% + 60px);top:calc(9% + 70px);width:120px}
+.badge{position:absolute;right:3%;bottom:6%;width:150px;height:150px}
+.mascot{position:absolute;right:5%;bottom:calc(6% + 170px);width:96px}
+@media(max-width:900px){
+.panel{min-height:0}
+.name{font-size:clamp(60px,15vw,120px)}
+.stage{position:relative;inset:auto;height:500px;margin:-70px -8px 0;order:3}
+.intro{order:4;margin-top:0}
+.me{right:auto;left:50%;translate:-50% 0;height:480px}
+.note{right:0;top:24px;font-size:20px}.arrow{display:none}
+.badge{right:0;bottom:10px;width:110px;height:110px}
+.mascot{right:auto;left:0;bottom:20px;width:80px}
+}
 .marq{background:var(--pink);color:#3B2A22;border-block:1.5px solid var(--line);overflow:hidden;white-space:nowrap}
 .marq div{display:inline-flex;gap:40px;padding:14px 0;font-family:'Young Serif',serif;font-size:22px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center;padding-block:96px 64px}
