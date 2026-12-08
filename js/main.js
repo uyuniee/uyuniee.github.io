@@ -26,7 +26,7 @@ if(window.gsap && !reduce){
   gsap.to('#me',{rotate:-2,repeat:-1,yoyo:true,duration:2.8,ease:'sine.inOut',delay:1.7});
   const me=document.getElementById('me');
   me.addEventListener('mouseenter',()=>gsap.fromTo(me,{y:0},{y:-18,duration:.25,yoyo:true,repeat:1,ease:'power2.out'}));
-  gsap.from('.note',{scale:0,rotate:-20,duration:.6,delay:1.4,ease:'back.out(3)'});
+  gsap.from('.tour',{scale:0,rotate:-20,duration:.6,delay:1.4,ease:'back.out(3)'});
   gsap.from('#arw',{strokeDashoffset:200,duration:1,delay:1.6});
   gsap.to('#badge',{rotate:360,repeat:-1,duration:18,ease:'none',transformOrigin:'50% 50%'});
   gsap.to('#mascot',{y:-10,rotate:-4,repeat:-1,yoyo:true,duration:2,ease:'sine.inOut'});
