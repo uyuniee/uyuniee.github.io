@@ -27,7 +27,7 @@ a{color:inherit}
 .panel{position:relative;background:var(--green);border-radius:28px;min-height:clamp(640px,82vh,760px);padding:clamp(40px,6vw,64px) clamp(24px,5vw,56px) 48px;overflow:hidden;display:flex;flex-direction:column;gap:18px}
 .deco{position:absolute;pointer-events:none;z-index:2}
 .hello{font-size:34px;color:#EFE6D4;margin:0;rotate:-4deg;transform-origin:left;position:relative;z-index:4}
-.name{font-size:clamp(68px,12.5vw,176px);line-height:.98;position:relative;z-index:1}
+.name{font-size:clamp(68px,12.5vw,176px);line-height:.98;position:relative;z-index:5;pointer-events:none}
 .name .l1,.name .l2{display:block;width:max-content}
 .name .l2{padding-left:.85em}
 .intro{position:relative;z-index:4;max-width:400px;display:flex;flex-direction:column;gap:18px;margin-top:auto}
