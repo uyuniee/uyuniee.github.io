@@ -6,7 +6,7 @@ Live site: https://uyuniee.github.io
 
 ## Features
 
-- Animated hero: name letters drop in one by one, twinkling stars, bouncing polaroid, spinning badge
+- Animated hero: name letters drop in, photo sticker pops up, stickers burst out from behind the photo on hover or tap
 - Smooth scrolling and scroll-triggered reveals
 - Draggable skill stickers
 - Respects `prefers-reduced-motion`

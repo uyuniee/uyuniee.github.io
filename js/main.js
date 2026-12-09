@@ -42,6 +42,41 @@ if(window.gsap && !reduce){
   gsap.from('#cards .card',{y:80,rotate:i=>[-6,4,-3][i%3],opacity:0,duration:.8,ease:'back.out(1.4)',stagger:.15,scrollTrigger:{trigger:'#cards',start:'top 80%'}});
   gsap.from('.stk',{scale:0,opacity:0,duration:.5,ease:'back.out(3)',stagger:.05,scrollTrigger:{trigger:'#sheet',start:'top 80%'}});
 
+
+  const burst=document.getElementById('burst'),panel=document.querySelector('.panel');
+  const W='stroke="#FFFBF2" stroke-width="2.5" stroke-linejoin="round"';
+  const kit=[
+    '<svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#E3B23C" '+W+'/></svg>',
+    '<svg width="50" height="46" viewBox="0 0 24 22"><path d="M12 21S2 14.5 2 7.8A5 5 0 0 1 12 5a5 5 0 0 1 10 2.8C22 14.5 12 21 12 21z" fill="#E89AAE" '+W+'/></svg>',
+    '<svg width="56" height="56" viewBox="0 0 40 40"><g '+W+'><circle cx="20" cy="9" r="7" fill="#F2A7BC"/><circle cx="31" cy="17" r="7" fill="#F2A7BC"/><circle cx="27" cy="30" r="7" fill="#F2A7BC"/><circle cx="13" cy="30" r="7" fill="#F2A7BC"/><circle cx="9" cy="17" r="7" fill="#F2A7BC"/><circle cx="20" cy="20" r="6" fill="#E3B23C"/></g></svg>',
+    '<svg width="48" height="48" viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="#FFFBF2"/></svg>',
+    '<svg width="50" height="56" viewBox="0 0 34 38"><g '+W+'><path d="M3 7v24c0 3.3 6.3 6 14 6s14-2.7 14-6V7" fill="#8FA98B"/><ellipse cx="17" cy="7" rx="14" ry="5.5" fill="#A9C2A4"/></g><circle cx="12" cy="24" r="2" fill="#3B2A22"/><circle cx="22" cy="24" r="2" fill="#3B2A22"/></svg>',
+    '<svg width="44" height="52" viewBox="0 0 22 26"><path d="M2 2l18 11-8 1.5 4.5 8.5-3.5 1.8-4.5-8.6L2 22z" fill="#3B2A22" '+W+'/></svg>',
+    '<span class="pill" style="background:#E3B23C">&lt;/&gt;</span>',
+    '<span class="pill" style="background:#F2A7BC">hire me!</span>',
+    '<span class="pill" style="background:#A9C2A4">SELECT *</span>',
+    '<span class="pill" style="background:#FFFBF2">{ ui }</span>',
+    '<span class="pill" style="background:#E89AAE">hello world</span>'
+  ];
+  const R=gsap.utils.random;
+  const spawn=n=>{
+    if(!burst||burst.childElementCount>28)return;
+    const me=document.getElementById('me').getBoundingClientRect(),b=burst.getBoundingClientRect();
+    const ox=me.left+me.width/2-b.left,oy=me.top+me.height*.35-b.top;
+    for(let i=0;i<n;i++){
+      const el=document.createElement('div');el.className='bs';
+      el.innerHTML=kit[Math.floor(Math.random()*kit.length)];
+      burst.appendChild(el);
+      const a=R(0,Math.PI*2),d=R(Math.min(170,b.width*.3),Math.min(380,b.width*.45));
+      gsap.fromTo(el,{x:ox,y:oy,xPercent:-50,yPercent:-50,scale:0,rotate:0},
+        {x:ox+Math.cos(a)*d,y:oy+Math.sin(a)*d*.8,scale:R(.8,1.15),rotate:R(-35,35),duration:R(.7,1.1),ease:'back.out(1.7)'});
+      gsap.to(el,{opacity:0,scale:.4,delay:R(1.4,2),duration:.45,ease:'power2.in',onComplete:()=>el.remove()});
+    }
+  };
+  let last=0;
+  panel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')spawn(10)});
+  panel.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=performance.now();if(t-last>220){last=t;spawn(1)}});
+  document.getElementById('me').addEventListener('click',()=>spawn(innerWidth<600?7:12));
   Draggable.create('.stk',{bounds:'#sheet',inertia:false,onPress(){gsap.to(this.target,{scale:1.1,duration:.15});this.target.style.zIndex=10},onRelease(){gsap.to(this.target,{scale:1,duration:.3,ease:'back.out(3)'})}});
 }
 }
