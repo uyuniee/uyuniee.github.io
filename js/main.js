@@ -4,30 +4,58 @@ const sheet=document.getElementById('sheet');
 sheet.innerHTML=skills.map(s=>'<span class="stk">'+s+'</span>').join('');
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement,curtain=document.getElementById('curtain');
+let lenis=null,introPlay=()=>{};
+const unlock=()=>{root.classList.remove('locked');if(lenis)lenis.start()};
+if(curtain&&!root.classList.contains('seen')){
+  root.classList.add('locked');scrollTo(0,0);
+  document.getElementById('start').focus({preventScroll:true});
+  document.getElementById('start').addEventListener('click',()=>{
+    curtain.classList.add('open');
+    try{sessionStorage.setItem('curtain','1')}catch(e){}
+    setTimeout(()=>introPlay(),reduce?0:900);
+    setTimeout(()=>{curtain.remove();unlock()},reduce?0:1750);
+  });
+}else if(curtain){curtain.remove()}
 if(window.gsap && !reduce){
   gsap.registerPlugin(ScrollTrigger,SplitText,Draggable);
 
   if(window.Lenis){
-    const lenis=new Lenis({lerp:.1});
+    lenis=new Lenis({lerp:.1});
+    if(root.classList.contains('locked'))lenis.stop();
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(t=>lenis.raf(t*1000));
     gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:-70})}}));
   }
 
+  const heroTl=gsap.timeline({paused:true});
+  heroTl.from('.hero .deco',{scale:0,duration:.6,ease:'back.out(3)',stagger:.06},0)
+    .from('#me',{yPercent:45,opacity:0,rotate:-10,duration:1.2,ease:'back.out(1.5)'},.2)
+    .from('.hero .fade',{y:24,opacity:0,duration:.7,stagger:.12},.4)
+    .from('.tour',{scale:0,rotate:-20,duration:.6,ease:'back.out(3)'},1)
+    .from('#arw',{strokeDashoffset:200,duration:1},1.2);
+  const showTl=gsap.timeline({paused:true});
+  showTl.from('.show .sign',{y:-30,opacity:0,duration:.5,ease:'back.out(2)'},0)
+    .from('.show .this',{scale:0,rotate:-30,duration:.6,ease:'back.out(2.5)'},.2)
+    .from('.show .sub',{y:20,opacity:0,duration:.6},.9)
+    .from('.show .sk',{scale:0,rotate:()=>gsap.utils.random(-90,90),duration:.6,ease:'back.out(2.5)',stagger:.05},.5)
+    .from('.show .cue',{opacity:0,y:10,duration:.5},1.3);
   document.fonts.ready.then(()=>{
-    const split=SplitText.create('#hi',{type:'chars'});
-    gsap.from(split.chars,{y:60,rotate:()=>gsap.utils.random(-25,25),opacity:0,duration:.8,ease:'back.out(2)',stagger:.04});
+    const s1=SplitText.create('#hi',{type:'chars'});
+    heroTl.from(s1.chars,{y:60,rotate:()=>gsap.utils.random(-25,25),opacity:0,duration:.8,ease:'back.out(2)',stagger:.04},0);
+    const s2=SplitText.create('#pf',{type:'chars'});
+    showTl.from(s2.chars,{y:-120,rotate:()=>gsap.utils.random(-40,40),opacity:0,duration:.9,ease:'bounce.out',stagger:.05},.3);
   });
-  gsap.from('.fade',{y:24,opacity:0,duration:.7,delay:.6,stagger:.15});
-  gsap.from('.deco',{scale:0,duration:.6,delay:.4,ease:'back.out(3)',stagger:.08});
+  introPlay=()=>showTl.play();
+  if(!curtain||!document.body.contains(curtain))showTl.play();
+  ScrollTrigger.create({trigger:'.hero',start:'top 75%',once:true,onEnter:()=>heroTl.play()});
   gsap.to('.star',{scale:.75,repeat:-1,yoyo:true,duration:1.3,ease:'sine.inOut',stagger:.4});
-  gsap.from('#me',{yPercent:45,opacity:0,rotate:-10,duration:1.2,delay:.5,ease:'back.out(1.5)'});
   gsap.to('#me',{rotate:-2,repeat:-1,yoyo:true,duration:2.8,ease:'sine.inOut',delay:1.7});
   const me=document.getElementById('me');
   me.addEventListener('mouseenter',()=>gsap.fromTo(me,{y:0},{y:-18,duration:.25,yoyo:true,repeat:1,ease:'power2.out'}));
-  gsap.from('.tour',{scale:0,rotate:-20,duration:.6,delay:1.4,ease:'back.out(3)'});
-  gsap.from('#arw',{strokeDashoffset:200,duration:1,delay:1.6});
+  gsap.to('.show .sk',{y:'+=10',rotate:'+=6',repeat:-1,yoyo:true,duration:2.4,ease:'sine.inOut',stagger:{each:.2,from:'random'},delay:2});
+  gsap.to('.show .bill',{yPercent:30,opacity:.2,scrollTrigger:{trigger:'.show',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('#badge',{rotate:360,repeat:-1,duration:18,ease:'none',transformOrigin:'50% 50%'});
   gsap.to('#mascot',{y:-10,rotate:-4,repeat:-1,yoyo:true,duration:2,ease:'sine.inOut'});
   const st={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};

@@ -6,6 +6,7 @@ Live site: https://uyuniee.github.io
 
 ## Features
 
+- Opening scene: red velvet curtains with a "click to start" ticket that open onto a "this is My Portfolio" stage
 - Animated hero: name letters drop in, photo sticker pops up, stickers burst out from behind the photo on hover or tap
 - Smooth scrolling and scroll-triggered reveals
 - Draggable skill stickers
